@@ -52,19 +52,20 @@ a{color:inherit}
 .night h2{margin:0 auto;max-width:11ch;font-size:clamp(2.8rem,7vw,6.2rem);font-weight:700;line-height:.96;letter-spacing:-.055em;text-wrap:balance}
 .night p{margin:22px auto 30px;max-width:42ch;font-size:clamp(1.05rem,1.5vw,1.25rem);color:#d6dccb}
 /* video hero: text sits on the white space at the left of the footage */
-.hero{--hbg:#fefefe;position:relative;isolation:isolate;overflow:hidden;width:100%;aspect-ratio:100/45;max-height:100svh;min-height:520px;display:flex;align-items:center;background:var(--hbg);color:var(--ink)}
-.hero-media{position:absolute;top:0;right:0;bottom:0;width:80%;z-index:0}
-.hero-img,.hero-video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero{--hbg:#fefefe;position:relative;isolation:isolate;overflow:hidden;width:100%;min-height:100vh;min-height:100svh;display:flex;align-items:center;background:var(--hbg);color:var(--ink)}
+.hero-media{position:absolute;inset:0;width:100%;z-index:0}
+.hero-img,.hero-video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center center}
 .hero-video{z-index:1}
 .js .hero-video{opacity:0;transition:opacity .7s ease}
 .js .hero-video.ready{opacity:1}
+.hero-media::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(254,254,254,.96) 0%,rgba(254,254,254,.78) 32%,rgba(254,254,254,.16) 58%,transparent 78%)}
 .hero .in{position:relative;z-index:2;padding:72px 0 24px clamp(24px,5vw,96px)}
 .hero h1{margin:0;max-width:5.6em;font-size:clamp(2.6rem,4.9vw,5.4rem);font-weight:700;line-height:.98;letter-spacing:-.05em}
 .hero h1 mark{background:var(--lime);color:var(--ink);padding:.02em .16em .08em;border-radius:.2em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .hero .sub{margin:20px 0 28px;font-size:clamp(1.05rem,1.5vw,1.3rem);line-height:1.45;color:#3b3c34}
 .hero .btn{color:var(--lime)}
-@media(max-width:860px){.hero{align-items:flex-start;aspect-ratio:auto;max-height:none;min-height:min(135vw,640px)}.hero-media{top:0;left:0;right:0;bottom:0;width:100%;height:auto;aspect-ratio:auto}.hero-img,.hero-video{object-fit:cover;object-position:right center}.hero-media::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(254,254,254,.92) 0%,rgba(254,254,254,.72) 40%,rgba(254,254,254,0) 88%)}.hero .in{padding:96px var(--pad) 32px}.hero h1{font-size:clamp(2.6rem,12vw,3.6rem);max-width:7em}.hero .sub{max-width:34ch}}
-@media(max-width:600px){.hero{align-items:center;min-height:clamp(420px,110vw,500px)}.hero-media{inset:0;width:100%;height:100%;aspect-ratio:auto}.hero-img,.hero-video{object-position:38% center}.hero-media::after{background:linear-gradient(180deg,rgba(254,254,254,.76) 0%,rgba(254,254,254,.42) 60%,transparent 100%),linear-gradient(90deg,rgba(254,254,254,.75) 0%,rgba(254,254,254,.42) 52%,transparent 100%)}.hero .in{width:100%;padding:24px var(--pad);text-align:left}.top .btn{display:none}}
+@media(max-width:860px){.hero{align-items:center}.hero-media{top:0;left:0;right:0;bottom:0;width:100%;height:100%}.hero-img,.hero-video{object-fit:cover;object-position:center center}.hero-media::after{background:linear-gradient(180deg,rgba(254,254,254,.92) 0%,rgba(254,254,254,.72) 40%,rgba(254,254,254,0) 88%)}.hero .in{padding:96px var(--pad) 32px}.hero h1{font-size:clamp(2.6rem,12vw,3.6rem);max-width:7em}.hero .sub{max-width:34ch}}
+@media(max-width:600px){.hero{min-height:100vh;min-height:100svh}.hero-img,.hero-video{top:auto;right:auto;bottom:24px;left:50%;width:min(150%,620px);height:auto;aspect-ratio:16/9;object-fit:contain;object-position:center;transform:translateX(-50%)}.hero-media::after{background:none}.hero .in{width:100%;padding:24px var(--pad);text-align:center;transform:translateY(-14vh)}.hero h1,.hero .sub{margin-inline:auto}.top .wrap{justify-content:center}.top .btn{display:none}}
 /* content sections */
 .sec{padding-block:clamp(64px,9vw,120px)}
 .sec h2{margin:0;font-size:clamp(2.2rem,4.8vw,4.4rem);font-weight:700;line-height:.98;letter-spacing:-.05em;max-width:14ch}
